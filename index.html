@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10111b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Saart Music">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Saart Music</title>
+<style>
+:root{color-scheme:dark;--bg:#10111b;--panel:#1a1c2b;--muted:#a6a8bb;--text:#f7f7fb;--accent:#a78bfa;--line:#303247}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#171629,#0e1018 55%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+header{max-width:760px;margin:0 auto;padding:24px 2px 16px;display:flex;align-items:center;justify-content:space-between}h1{font-size:28px;letter-spacing:-1px;margin:0}header small{color:var(--muted)}main{max-width:760px;margin:auto}.panel{background:rgba(26,28,43,.92);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 12px 30px #0003}.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}button,.filelabel{border:0;border-radius:14px;padding:12px 15px;background:#34364d;color:white;font-weight:650;font-size:14px;cursor:pointer}.primary{background:var(--accent);color:#171326}.round{width:48px;height:48px;border-radius:50%;font-size:20px;padding:0}.tabs{display:flex;gap:8px;margin:10px 0 16px}.tab{flex:1;background:transparent;color:var(--muted);border:1px solid var(--line)}.tab.active{background:#30294b;color:white;border-color:#6854a4}.track{padding:12px 4px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.track:last-child{border:0}.cover{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6d5bd0,#252a43);display:grid;place-items:center;font-size:20px;flex:none}.track button{padding:9px 12px}.trackname{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:12px;color:var(--muted);margin-top:4px}.playerTitle{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 10px}.controls button{background:transparent;font-size:22px}.controls .play{background:var(--accent);color:#171326;width:58px;height:58px;border-radius:50%;font-size:23px}input[type=range]{width:100%;accent-color:var(--accent)}input[type=file]{display:none}input[type=text],input[type=url]{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#111321;color:white;margin:7px 0 10px} .lyrics{height:190px;overflow:auto;text-align:center;line-height:2;color:#bfc0d0;padding:8px}.lyricActive{color:#fff;font-weight:800;font-size:19px}.empty{text-align:center;color:var(--muted);padding:24px 8px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.hide{display:none!important}footer{text-align:center;color:#777b91;font-size:11px;padding:18px}#status{min-height:18px;color:#c4b5fd;font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div><h1>Saart Music</h1><small>Your music. Your library.</small></div><div class="tiny">OFFLINE PLAYER</div></header>
+<main>
+ <section class="panel">
+  <div class="row"><div class="cover">♫</div><div class="grow"><div class="tiny">NOW PLAYING</div><div class="playerTitle" id="nowTitle">Choose a song</div><div class="sub" id="nowArtist">Your library is waiting</div></div></div>
+  <audio id="audio" preload="metadata"></audio>
+  <div style="margin-top:18px"><input id="seek" type="range" min="0" max="1000" value="0"><div class="row" style="justify-content:space-between"><span class="tiny" id="elapsed">0:00</span><span class="tiny" id="duration">0:00</span></div></div>
+  <div class="controls"><button id="prev" aria-label="Previous">⏮</button><button class="play" id="play" aria-label="Play">▶</button><button id="next" aria-label="Next">⏭</button></div>
+  <div class="row" style="justify-content:space-between"><span class="tiny">PLAYBACK</span><button id="shuffle">Shuffle: Off</button></div>
+ </section>
+ <div class="tabs"><button class="tab active" data-tab="library">Library</button><button class="tab" data-tab="lyrics">Lyrics</button><button class="tab" data-tab="add">Add music</button></div>
+ <section id="library" class="panel"><div class="row" style="justify-content:space-between"><h2 style="font-size:18px">Your songs</h2><span class="tiny" id="count">0 songs</span></div><div id="songList" class="empty">No music yet. Tap Add music to import songs from your iPhone.</div></section>
+ <section id="lyrics" class="panel hide"><div class="row" style="justify-content:space-between"><h2 style="font-size:18px">Lyrics</h2><label class="filelabel" for="lrcFile">Import .LRC</label><input id="lrcFile" type="file" accept=".lrc,text/plain"></div><div class="tiny" id="lyricFor">Lyrics for the current song</div><div id="lyricLines" class="lyrics">Import a timed .LRC lyrics file to see synchronized lyrics here.</div></section>
+ <section id="add" class="panel hide"><h2 style="font-size:18px">Add music</h2><p class="muted">Choose audio files saved on your iPhone. The files are stored in this app's browser storage on this device.</p><label class="filelabel primary" for="audioFiles">＋ Choose audio files</label><input id="audioFiles" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple>
+ <div style="height:16px"></div><h3 style="font-size:15px">Add from a direct audio link</h3><input id="urlInput" type="url" placeholder="https://example.com/song.mp3"><button id="addUrl" class="primary">Download audio</button><p class="tiny">Only direct audio-file links you have permission to download. Some websites block downloads; this app cannot extract audio from streaming-video sites.</p><div id="status"></div></section>
+ <footer>Saart Music • Personal music library<br>Music files stay on this device unless you choose a download link.</footer>
+</main>
+<script>
+const DB='saartMusicDB', STORE='songs'; let db, songs=[], current=-1, shuffle=false, lyrics=[], currentBlobUrl=null;
+const $=id=>document.getElementById(id), audio=$('audio');
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)})}
+function allSongs(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function saveSong(s){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(s);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function fmt(t){if(!isFinite(t))return'0:00';return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function render(){ $('count').textContent=songs.length+' songs';let box=$('songList');if(!songs.length){box.className='empty';box.textContent='No music yet. Tap Add music to import songs from your iPhone.';return}box.className='';box.innerHTML='';songs.forEach((s,i)=>{let d=document.createElement('div');d.className='track';d.innerHTML='<div class="cover">♫</div><div class="grow"><div class="trackname"></div><div class="sub"></div></div><button>Play</button>';d.querySelector('.trackname').textContent=s.name;d.querySelector('.sub').textContent=s.artist||'Unknown artist';d.querySelector('button').onclick=()=>playIndex(i);box.append(d)})}
+async function refresh(){songs=await allSongs();songs.sort((a,b)=>a.name.localeCompare(b.name));render()}
+async function playIndex(i){if(i<0||i>=songs.length)return;current=i;let s=songs[i];if(currentBlobUrl)URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=URL.createObjectURL(s.blob);audio.src=currentBlobUrl;$('nowTitle').textContent=s.name;$('nowArtist').textContent=s.artist||'Local audio';$('lyricFor').textContent='Lyrics for '+s.name;lyrics=s.lyrics||[];renderLyrics();try{await audio.play();$('play').textContent='Ⅱ'}catch(e){$('play').textContent='▶'}if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:s.artist||'Saart Music'});navigator.mediaSession.setActionHandler('play',()=>audio.play());navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('previoustrack',prev);navigator.mediaSession.setActionHandler('nexttrack',next)}}
+function next(){if(!songs.length)return;let i=shuffle?Math.floor(Math.random()*songs.length):(current+1)%songs.length;playIndex(i)}
+function prev(){if(!songs.length)return;playIndex(current>0?current-1:songs.length-1)}
+$('play').onclick=()=>{if(current<0){if(songs.length)playIndex(0);return}if(audio.paused)audio.play();else audio.pause()};
+audio.onplay=()=>$('play').textContent='Ⅱ';audio.onpause=()=>$('play').textContent='▶';audio.ontimeupdate=()=>{if(audio.duration){$('seek').value=audio.currentTime/audio.duration*1000;$('elapsed').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration);syncLyrics()}};audio.onended=next;
+$('seek').oninput=()=>{if(audio.duration)audio.currentTime=$('seek').value/1000*audio.duration};$('next').onclick=next;$('prev').onclick=prev;$('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').textContent='Shuffle: '+(shuffle?'On':'Off')};
+$('audioFiles').onchange=async e=>{for(const f of e.target.files){await saveSong({id:crypto.randomUUID(),name:f.name.replace(/\.[^.]+$/,''),artist:'',blob:f,lyrics:[]})}await refresh();$('status').textContent='Added '+e.target.files.length+' file(s).';e.target.value=''};
+$('addUrl').onclick=async()=>{let u=$('urlInput').value.trim();if(!u)return;let st=$('status');try{st.textContent='Downloading…';let r=await fetch(u);if(!r.ok)throw Error('Download failed');let b=await r.blob();if(!b.type.startsWith('audio/'))throw Error('That link did not return an audio file.');let name=decodeURIComponent(u.split('/').pop().split('?')[0])||'Downloaded song';await saveSong({id:crypto.randomUUID(),name:name.replace(/\.[^.]+$/,''),artist:'',blob:b,lyrics:[]});await refresh();st.textContent='Downloaded and saved.'}catch(e){st.textContent='Could not download. The website may block access (CORS), or the link may not be a direct audio file.'}};
+function parseLrc(t){let out=[];for(let line of t.split(/\r?\n/)){let m=[...line.matchAll(/\[(\d{2}):(\d{2}(?:\.\d{1,2})?)\]/g)];let txt=line.replace(/\[[^\]]+\]/g,'').trim();for(let x of m)out.push({time:Number(x[1])*60+Number(x[2]),text:txt})}return out.sort((a,b)=>a.time-b.time)}
+$('lrcFile').onchange=async e=>{let f=e.target.files[0];if(!f||current<0){$('lyricLines').textContent='Play a song first, then import its lyrics.';return}let s=songs[current];s.lyrics=parseLrc(await f.text());await saveSong(s);lyrics=s.lyrics;renderLyrics();$('lyricLines').scrollTop=0;e.target.value=''};
+function renderLyrics(){let el=$('lyricLines');el.innerHTML='';if(!lyrics.length){el.textContent='No lyrics saved for this song yet. Import a timed .LRC file.';return}lyrics.forEach((l,i)=>{let p=document.createElement('div');p.textContent=l.text;p.dataset.i=i;el.append(p)})}
+function syncLyrics(){let active=-1;for(let i=0;i<lyrics.length;i++)if(lyrics[i].time<=audio.currentTime)active=i;let el=$('lyricLines');el.querySelectorAll('div').forEach((p,i)=>p.classList.toggle('lyricActive',i===active));let p=el.querySelector('.lyricActive');if(p)p.scrollIntoView({block:'center',behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['library','lyrics','add'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.tab))});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+openDB().then(refresh).catch(()=>{$('songList').textContent='Storage could not start. Open Saart Music in Safari and try again.'});
+</script>
+</body></html>
